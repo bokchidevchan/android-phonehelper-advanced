@@ -5,7 +5,7 @@ input=$(cat)
 echo "$input" | grep -qE '"stop_hook_active": *true' && exit 0
 # 마지막으로 통과한 뒤 app/src에서 바뀐 것이 없으면 검사하지 않습니다(질문만 한 대화)
 cd "$CLAUDE_PROJECT_DIR" || exit 0
-if [ -f build/harness.pass ] && [ -z "$(find app/src -newer build/harness.pass)" ]; then exit 0; fi
+if [ -d app/src ] && [ -f build/harness.pass ] && [ -z "$(find app/src -newer build/harness.pass)" ]; then exit 0; fi
 
 if ! result=$(bash scripts/harness.sh); then
   echo "$result" >&2

@@ -12,7 +12,7 @@ class RegisterPairTest {
         "registerContentObserver(" to "unregisterContentObserver(",
         "bindService(" to "unbindService(",
         "addListener(listener" to "removeListener(listener",
-        "buildAsync(" to "releaseFuture(",  // 14시 실습에서 더한 짝
+        "buildAsync(" to "releaseFuture(",  // m08_harness에서 더한 짝
     )
 
     @Test fun `등록이 있으면 해제도 있다`() {

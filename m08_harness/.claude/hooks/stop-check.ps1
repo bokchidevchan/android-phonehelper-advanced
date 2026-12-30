@@ -5,7 +5,7 @@ if ($json -match '"stop_hook_active"\s*:\s*true') { exit 0 }   # already sent ba
 Set-Location $env:CLAUDE_PROJECT_DIR
 # nothing under app/src changed since the last HARNESS PASS: let it stop
 $pass = Get-Item build/harness.pass -ErrorAction SilentlyContinue
-if ($pass) {
+if ($pass -and (Test-Path app/src)) {
     $changed = @(Get-ChildItem app/src -Recurse | Where-Object { $_.LastWriteTimeUtc -gt $pass.LastWriteTimeUtc })
     if ($changed.Count -eq 0) { exit 0 }
 }
