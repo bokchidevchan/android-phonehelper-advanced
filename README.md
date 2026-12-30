@@ -1,6 +1,6 @@
 # 심화 과정 예제 코드: 내 폰 도우미
 
-설치된 앱 목록에 검색, 즐겨찾기, 백그라운드 재생, 프로세스 간 통신을 차례로 더하는 앱입니다. 폴더 하나가 Android Studio에서 바로 열리는 프로젝트 하나이고, 앞 폴더의 완성 코드가 다음 폴더의 시작 코드입니다.
+설치된 앱 목록에 검색, 즐겨찾기, 백그라운드 재생, 프로세스 간 통신을 차례로 더하는 앱입니다. 폴더 하나가 Android Studio에서 바로 열리는 프로젝트 하나이고, 앞 폴더의 완성 코드가 다음 폴더의 시작 코드입니다. `m02_layers`만 곁가지이고, `m03_navigation`은 `m02_practice_answer`에서 이어집니다.
 
 | 날 | 모듈 | 폴더 | 더해진 것 |
 |---|---|---|---|
@@ -8,8 +8,9 @@
 | 1일차 | M1 | `m01_mvi` | State, Event, Effect로 상태를 한 곳에 |
 | 1일차 | M2 | `m02_hilt` | Hilt로 저장소 주입 |
 | 1일차 | M1~M2 실습 | `m02_practice_start`, `m02_practice_answer` | `CLAUDE.md` 규칙, 정렬 방향 바꾸기 |
+| 1일차 | 레이어 분리 | `m02_layers` | 같은 앱을 `ui`, `domain`, `data`, `di` 폴더로. 방향을 검사하는 `LayerTest` |
 | 1일차 | M3 | `m03_navigation` | 앱 상세, 설정 화면 |
-| 1일차 | M4 | `m04_room_datastore` | 즐겨찾기(Room), 설정(DataStore), 검색어 복구 |
+| 1~2일차 | M4 | `m04_room_datastore` | 즐겨찾기(Room), 설정(DataStore), 검색어 복구 |
 | 2일차 | M5 | `m05_media3` | 백그라운드 재생, 미니 플레이어 |
 | 2일차 | M5 실습 | `m05_practice_review`, `m05_practice_answer` | "다음" 버튼 코드 검토 |
 | 2일차 | M6 | `m06_ipc` | AIDL 서비스, ContentProvider, 브로드캐스트. `app`과 `viewer` 두 앱 |
