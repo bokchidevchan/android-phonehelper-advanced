@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="com.example.phonehelper.permission.READ_FAVORITES" />
+
+    <!-- Android 11부터는 조회할 Provider를 적어야 상대 앱이 보입니다 -->
+    <queries>
+        <provider android:authorities="com.example.phonehelper.favorites" />
+    </queries>
+
+    <application
+        android:icon="@android:drawable/ic_menu_view"
+        android:label="즐겨찾기 뷰어"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".ViewerActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

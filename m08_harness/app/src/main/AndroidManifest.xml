@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 같은 키로 서명한 앱에만 주는 권한 -->
+    <permission
+        android:name="com.example.phonehelper.permission.READ_FAVORITES"
+        android:protectionLevel="signature" />
+
+    <!-- 권한을 만든 앱도 따로 신청해야 가집니다. 받는 쪽이 보낸 앱의 권한을 확인할 때 필요합니다 -->
+    <uses-permission android:name="com.example.phonehelper.permission.READ_FAVORITES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".HelperApp"
+        android:icon="@mipmap/ic_launcher"
+        android:label="내 폰 도우미"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".LabActivity"
+            android:exported="false" />
+
+        <!-- 시스템 미디어 알림, 블루투스 기기 같은 바깥 조작을 받으려고 exported -->
+        <service
+            android:name=".PlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".MemoryMonitorService"
+            android:exported="false"
+            android:process=":remote" />
+
+        <provider
+            android:name=".FavoritesProvider"
+            android:authorities="com.example.phonehelper.favorites"
+            android:exported="true"
+            android:readPermission="com.example.phonehelper.permission.READ_FAVORITES"
+            android:writePermission="com.example.phonehelper.permission.READ_FAVORITES" />
+    </application>
+</manifest>
