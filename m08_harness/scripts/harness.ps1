@@ -7,6 +7,7 @@ $jbr = "C:\Program Files\Android\Android Studio\jbr"
 if ($windows -and -not $env:JAVA_HOME -and (Test-Path $jbr)) { $env:JAVA_HOME = $jbr }
 
 New-Item -ItemType Directory -Force build | Out-Null
+New-Item -ItemType File -Force build/harness.started | Out-Null   # when this check began
 $log = Join-Path "build" "harness.log"
 $tasks = @("testDebugUnitTest", "assembleDebug")
 if ($mode -eq "ui") { $tasks += "connectedDebugAndroidTest" }
@@ -20,6 +21,7 @@ if ($windows) {
     bash -c "./gradlew $tasks --console=plain > $log 2>&1"
 }
 if ($LASTEXITCODE -eq 0) {
+    Move-Item -Force build/harness.started build/harness.pass   # the stop hook looks for files changed after this
     Write-Output "HARNESS PASS ($tasks)"
     exit 0
 }

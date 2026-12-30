@@ -25,7 +25,7 @@
 2. Android Studio에서 File > Open으로 모듈 폴더 하나를 엽니다(이 README가 있는 폴더가 아니라 `m01_mvi` 같은 폴더).
 3. Gradle Sync가 끝나면 Run을 누릅니다. 처음 여는 폴더는 라이브러리를 받느라 몇 분 걸립니다. 터미널과 Claude Code로만 쓸 폴더도 한 번은 Android Studio로 엽니다. 이때 SDK 위치를 적은 `local.properties`가 만들어집니다.
 4. 터미널에서 돌릴 때는 그 폴더에서 `.\gradlew testDebugUnitTest`(Windows), `./gradlew testDebugUnitTest`(macOS)를 씁니다. `JAVA_HOME is not set`이 나오면 PowerShell에서 `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"`를 먼저 입력합니다.
-5. Claude Code로 고치기 전에 그 폴더에서 `git init`과 `git add .`를 합니다. 바뀐 줄을 `git diff`로 볼 수 있고, 끝내기 훅도 코드가 바뀌었을 때만 검사합니다.
+5. Claude Code로 고치기 전에 Android Studio의 Project 창에서 `app` 폴더를 우클릭하고 Local History > Put Label로 표시를 남깁니다. 나중에 Local History > Show History에서 그 뒤에 바뀐 파일과 줄을 보고 되돌릴 수 있습니다.
 
 모든 폴더의 앱 ID가 같아서, 다른 폴더를 Run 하면 앞에 설치한 앱을 덮어씁니다. 설치가 안 되거나 즐겨찾기 표가 맞지 않으면 에뮬레이터에서 앱을 지우고 다시 Run 합니다.
 
@@ -44,6 +44,7 @@ compileSdk 36, minSdk 26, AGP 8.13.2, Gradle 9.3.1, Kotlin 2.3.0, JDK 21(Android
 - 끝내기 훅은 꺼져 있습니다. 켤 때는 `.claude` 폴더의 예시 파일을 `settings.json`으로 복사하고 Claude Code를 새로 켭니다. 끌 때는 `settings.json`의 이름을 바꿉니다.
   - Windows: `Copy-Item .claude\settings.windows-example.json .claude\settings.json`
   - macOS: `cp .claude/settings.mac-example.json .claude/settings.json`
+- 훅은 마지막 `HARNESS PASS` 뒤에 `app/src`에서 바뀐 것이 있을 때만 검사합니다.
 - 받은 프로젝트에 `.claude/settings.json`이 이미 있으면 훅이 어떤 명령을 실행하는지 먼저 읽습니다.
 
 화면 테스트(`connectedDebugAndroidTest`)는 언어가 영어인 에뮬레이터 기준입니다.

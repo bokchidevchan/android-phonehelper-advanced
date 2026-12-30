@@ -3,9 +3,12 @@ $utf8 = [System.Text.UTF8Encoding]::new($false)
 $json = [System.IO.StreamReader]::new([Console]::OpenStandardInput(), $utf8).ReadToEnd()
 if ($json -match '"stop_hook_active"\s*:\s*true') { exit 0 }   # already sent back once: let it stop
 Set-Location $env:CLAUDE_PROJECT_DIR
-$inGit = git rev-parse --is-inside-work-tree 2>$null
-$changed = @(git diff --name-only -- app) + @(git ls-files --others --exclude-standard -- app)   # since the last git add
-if ($inGit -and $changed.Count -eq 0) { exit 0 }   # no code change
+# nothing under app/src changed since the last HARNESS PASS: let it stop
+$pass = Get-Item build/harness.pass -ErrorAction SilentlyContinue
+if ($pass) {
+    $changed = @(Get-ChildItem app/src -Recurse | Where-Object { $_.LastWriteTimeUtc -gt $pass.LastWriteTimeUtc })
+    if ($changed.Count -eq 0) { exit 0 }
+}
 
 try { [Console]::OutputEncoding = $utf8 } catch { }
 $ps = (Get-Process -Id $PID).Path
