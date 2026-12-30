@@ -27,6 +27,8 @@ android {
         unitTests.isReturnDefaultValues = true
         // 실패하면 어긴 줄이 터미널에 보이게 합니다
         unitTests.all {
+            // 소스를 글자로 읽는 테스트가 있어, 매니페스트나 주석만 바뀌어도 다시 돌게 합니다
+            it.inputs.dir("src/main").withPathSensitivity(org.gradle.api.tasks.PathSensitivity.RELATIVE)
             it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
         }
     }

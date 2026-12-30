@@ -28,7 +28,13 @@ android {
         aidl = true  // .aidl 파일로 통신용 코드를 만듭니다
     }
     // 유닛 테스트에서 android.util.Log 같은 안드로이드 함수가 에러 대신 기본값을 돌려주게 합니다
-    testOptions { unitTests.isReturnDefaultValues = true }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+        unitTests.all {
+            // 소스를 글자로 읽는 테스트가 있어, 매니페스트나 주석만 바뀌어도 다시 돌게 합니다
+            it.inputs.dir("src/main").withPathSensitivity(org.gradle.api.tasks.PathSensitivity.RELATIVE)
+        }
+    }
 }
 
 kotlin {

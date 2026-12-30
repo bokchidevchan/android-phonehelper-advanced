@@ -32,6 +32,8 @@ android {
         unitTests.isReturnDefaultValues = true
         // 실패하면 기대한 값과 실제 값을 로그에 남깁니다. AI도 이 줄을 읽고 고칩니다
         unitTests.all {
+            // 소스를 글자로 읽는 테스트가 있어, 매니페스트나 주석만 바뀌어도 다시 돌게 합니다
+            it.inputs.dir("src/main").withPathSensitivity(org.gradle.api.tasks.PathSensitivity.RELATIVE)
             it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
         }
     }
