@@ -30,6 +30,12 @@
 
 모든 폴더의 앱 ID가 같아서, 다른 폴더를 Run 하면 앞에 설치한 앱을 덮어씁니다. 설치가 안 되거나 즐겨찾기 표가 맞지 않으면 에뮬레이터에서 앱을 지우고 다시 Run 합니다.
 
+## Claude Code로 하는 것
+
+- 수업에서 넣는 문장은 [`PROMPTS.md`](PROMPTS.md)에 시간별로 모아 두었습니다. 넣을 폴더와, 코드를 고치는 문장인지도 적혀 있습니다.
+- 코드 규칙은 폴더마다 있는 `CLAUDE.md`에 있습니다. `m00_start`, `m01_mvi`, `m02_hilt`에는 일부러 넣지 않았습니다. 1일차 13시에 규칙이 없을 때와 있을 때를 비교합니다.
+- 요구사항은 `m05_media3`부터 `docs/player-spec.md`에, 리뷰 기준은 `m09_final`의 `docs/review-checklist.md`에 있습니다.
+
 ## 버전
 
 compileSdk 36, minSdk 26, AGP 8.13.2, Gradle 9.3.1, Kotlin 2.3.0, JDK 21(Android Studio에 든 것). 나머지 라이브러리 버전은 폴더마다 `gradle/libs.versions.toml`에 있습니다.
