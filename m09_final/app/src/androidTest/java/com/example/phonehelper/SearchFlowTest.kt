@@ -18,6 +18,9 @@ class SearchFlowTest {
         val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK))
 
+        // Android 17의 16KB 에뮬레이터는 앱을 새로 설치하면 호환 안내 창을 먼저 띄웁니다
+        device.wait(Until.findObject(By.textContains("Show Again")), 3_000L)?.click()
+
         val field = device.wait(Until.findObject(By.clazz("android.widget.EditText")), wait)
         // 언어가 영어인 에뮬레이터 기준입니다
         field.text = "settings"
