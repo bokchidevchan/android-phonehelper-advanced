@@ -54,3 +54,7 @@ compileSdk 36, minSdk 26, AGP 8.13.2, Gradle 9.3.1, Kotlin 2.3.0, JDK 21(Android
 
 - `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar`는 Gradle 9.3.1의 공식 파일이고 Apache License 2.0을 따릅니다(https://www.apache.org/licenses/LICENSE-2.0).
 - AndroidX, Hilt, Kotlin, LeakCanary, JUnit 같은 라이브러리는 이 저장소에 들어 있지 않습니다. 빌드할 때 Google Maven과 Maven Central에서 받고, 각 라이브러리의 라이선스를 따릅니다.
+
+## 사용 조건
+
+수강생의 학습용으로 공개한 코드입니다. 허락 없이 재배포하거나 다른 강의, 교재, 상업적 용도로 쓸 수 없습니다. 자세한 내용은 `LICENSE`에 있습니다.
