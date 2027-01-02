@@ -8,6 +8,7 @@ cd "$CLAUDE_PROJECT_DIR" || exit 0
 if [ -d app/src ] && [ -f build/harness.pass ] && [ -z "$(find app/src -newer build/harness.pass)" ]; then exit 0; fi
 
 if ! result=$(bash scripts/harness.sh); then
+  echo "HARNESS FAIL"  # stdout가 비어 있으면, 로그에 "No such file"이 있을 때 막지 못합니다
   echo "$result" >&2
   echo "하네스 실패. 앱 코드를 고친 뒤 끝내세요. 테스트 파일은 고치지 마세요" >&2
   exit 2

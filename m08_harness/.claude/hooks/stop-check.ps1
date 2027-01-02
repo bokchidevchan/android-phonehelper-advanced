@@ -17,8 +17,8 @@ if ($LASTEXITCODE -ne 0) {
     $message = ($result -join "`n") + "`nHarness failed. Fix the app code, then finish. Do not edit test files.`n"
     $bytes = $utf8.GetBytes($message)
     $stderr = [Console]::OpenStandardError()
-    $stderr.Write($bytes, 0, $bytes.Length)
-    $stderr.Flush()
+    $stderr.Write($bytes, 0, $bytes.Length); $stderr.Flush()
+    Write-Output "HARNESS FAIL"   # with empty stdout, "No such file" in the log would let Claude stop
     exit 2
 }
 exit 0

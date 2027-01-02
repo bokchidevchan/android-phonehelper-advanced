@@ -55,15 +55,15 @@ fun LabScreen(tick: Int, onReport: () -> Unit) {
         Text("진단 실습", style = MaterialTheme.typography.headlineSmall)
         Text("켜진 지 ${tick}초")
         Button(onClick = onReport) { Text("보고서 만들기") }
-        LabRow("엔진", tagsOf("엔진"))
+        LabRow("화면", tagsOf("화면"))
         LabRow("배터리", tagsOf("배터리"))
-        LabRow("타이어", tagsOf("타이어"))
+        LabRow("저장 공간", tagsOf("저장 공간"))
     }
 }
 
 // 부를 때마다 새 목록을 만듭니다
 fun tagsOf(name: String): List<String> =
-    if (name == "타이어") listOf("주의", "점검 1월") else listOf("정상", "점검 5월")
+    if (name == "저장 공간") listOf("주의", "점검 1월") else listOf("정상", "점검 5월")
 
 @Composable
 fun LabRow(name: String, tags: List<String>) {

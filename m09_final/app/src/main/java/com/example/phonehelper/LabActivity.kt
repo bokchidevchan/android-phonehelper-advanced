@@ -58,7 +58,7 @@ fun LabScreen(tick: Int, onReport: () -> Unit) {
         Text("켜진 지 ${tick}초")
         Button(onClick = onReport) { Text("보고서 만들기") }
         // 목록을 한 번만 만들어 기억해 두면 값이 그대로라 LabRow를 건너뜁니다
-        for (name in listOf("엔진", "배터리", "타이어")) {
+        for (name in listOf("화면", "배터리", "저장 공간")) {
             LabRow(name, remember(name) { tagsOf(name) })
         }
     }
@@ -66,7 +66,7 @@ fun LabScreen(tick: Int, onReport: () -> Unit) {
 
 // 부를 때마다 새 목록을 만듭니다
 fun tagsOf(name: String): List<String> =
-    if (name == "타이어") listOf("주의", "점검 1월") else listOf("정상", "점검 5월")
+    if (name == "저장 공간") listOf("주의", "점검 1월") else listOf("정상", "점검 5월")
 
 @Composable
 fun LabRow(name: String, tags: List<String>) {
